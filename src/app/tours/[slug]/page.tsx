@@ -227,10 +227,7 @@ export default async function TourDetailPage({ params }: TourPageProps) {
 
               {/* CTA */}
               <div className="px-6 pb-6 pt-4">
-                <TourCTA />
-                <p className="mt-3 text-center text-xs text-muted-foreground">
-                  Or WhatsApp us for instant replies.
-                </p>
+                <TourCTA tourTitle={tour.title} tourSlug={tour.slug} />
               </div>
             </Card>
           </aside>
