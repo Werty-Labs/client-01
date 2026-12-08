@@ -12,7 +12,7 @@ import { breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/structured-data";
 export const metadata = buildMetadata({
   title: "Bespoke Sri Lanka Tour Packages — Tailor-Made Holidays",
   description:
-    "Browse our handcrafted Sri Lanka tour packages — cultural heritage tours, luxury wildlife safaris, honeymoon itineraries, and Sri Lanka–Maldives combination holidays.",
+    "Private Sri Lanka tour packages you can reshape: culture, wildlife safaris, beaches and hill country, plus a Sri Lanka and Maldives holiday. Price on request.",
   path: "/tours",
   image: images.arugamWebp,
 });
@@ -30,8 +30,14 @@ async function ToursContent() {
         </p>
         <h1 className="mt-4 font-display1 text-4xl sm:text-5xl font-bold tracking-tight text-[#0B3B24]">Bespoke Sri Lanka Tour Packages</h1>
         <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-[#667085] sm:text-lg">
-          Hand-crafted itineraries across Sri Lanka - pick a starting point and
-          we&apos;ll customise the rest.
+          Each tour below is a starting point. We change the number of days, the
+          stops and the pace to fit your trip, and you travel privately with your
+          own driver. Tell us your dates and group size for a price. If you want
+          to finish on a Maldives beach, see our{" "}
+          <Link href="/tours/sri-lanka-maldives" className="font-semibold underline underline-offset-4">
+            Sri Lanka and Maldives holiday
+          </Link>
+          .
         </p>
       </header>
 

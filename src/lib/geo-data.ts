@@ -8,7 +8,7 @@ import { services } from "@/lib/site-data";
  */
 
 /** Bump this only when the homepage content genuinely changes. */
-export const siteLastModified = "2026-10-21";
+export const siteLastModified = "2026-12-08";
 
 export const socialProfiles = [
   "https://www.facebook.com/tarragonleisure",
@@ -26,7 +26,7 @@ export const homeFaqs: HomeFaq[] = [
   {
     question: "Do I need a visa to travel to Sri Lanka?",
     answer:
-      "Yes, you need an Electronic Travel Authorisation (ETA) before you fly. Since 25 May 2026 the 30-day tourist ETA is free for UK citizens and visitors from most of Europe, but you must still apply online at the official site, eta.gov.lk, and your passport needs at least six months' validity on arrival. Apply at least a week before your flight and avoid third-party sites that charge a fee.",
+      "Yes, you need an Electronic Travel Authorisation (ETA) before you fly. Since 25 May 2026 the 30-day tourist ETA is free for UK citizens and for nationals of some European countries, including Germany and France, but you must still apply online at the official site, eta.gov.lk, and your passport needs at least six months' validity on arrival. Apply at least a week before your flight and avoid third-party sites that charge a fee.",
   },
   {
     question: "Does Tarragon Leisure create tailor-made Sri Lanka tours?",

@@ -4,6 +4,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { images } from "@/lib/site-data";
 import { breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/structured-data";
 import { AnimatedDestinations } from "@/components/animations/AnimatedDestinations";
+import { SriLankaRouteMap } from "@/components/destinations/SriLankaRouteMap";
 
 export const metadata = buildMetadata({
   title: "Where to Visit in Sri Lanka — Best Places & Destinations",
@@ -36,6 +37,7 @@ export default async function DestinationsPage() {
         ]}
       />
       <DestinationsContent />
+      <SriLankaRouteMap />
     </>
   );
 }

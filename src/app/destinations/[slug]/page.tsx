@@ -31,6 +31,20 @@ import {
   Activity,
 } from "lucide-react";
 
+// Blog guide that covers each destination in depth.
+const destinationGuides: Record<string, { slug: string; label: string }> = {
+  yala: { slug: "yala-national-park-safari-guide", label: "Yala safari guide" },
+  ella: { slug: "ella-sri-lanka-travel-guide", label: "Ella travel guide" },
+  galle: { slug: "galle-fort-guide", label: "Galle Fort guide" },
+  kandy: { slug: "kandy-ella-train-ride", label: "Kandy to Ella train guide" },
+  sigiriya: { slug: "sigiriya-rock-fortress-guide", label: "Sigiriya ticket and climb guide" },
+  colombo: { slug: "colombo-travel-guide", label: "Colombo travel guide" },
+  "arugam-bay": { slug: "arugam-bay-surfing-guide", label: "Arugam Bay surf guide" },
+  mirissa: { slug: "whale-watching-mirissa", label: "Mirissa whale watching guide" },
+  anuradhapura: { slug: "cultural-triangle-sri-lanka", label: "Cultural Triangle guide" },
+  polonnaruwa: { slug: "cultural-triangle-sri-lanka", label: "Cultural Triangle guide" },
+};
+
 type DestinationPageProps = {
   params: Promise<{ slug: string }>;
 };
@@ -55,7 +69,7 @@ export async function generateMetadata({ params }: DestinationPageProps) {
   }
 
   return buildMetadata({
-    title: `${destination.name}, Sri Lanka: Things to Do & Best Time`,
+    title: `${destination.name}, Sri Lanka: Travel Guide & Private Tours`,
     description: destination.blurb,
     path: `/destinations/${destination.slug}`,
     image: destination.image,
@@ -73,6 +87,7 @@ export default async function DestinationDetailPage({
   }
 
   const relatedTours = await getRelatedToursForDestination(destination);
+  const guide = destinationGuides[destination.slug];
 
   return (
     <>
@@ -133,6 +148,16 @@ export default async function DestinationDetailPage({
                   </p>
                 </div>
               </AnimatedHeading>
+
+              {guide && (
+                <Link
+                  href={`/blog/${guide.slug}`}
+                  className="flex max-w-[65ch] items-center justify-between gap-4 rounded-2xl border border-primary/10 bg-primary/5 p-5 font-semibold text-[#0B3B24] transition-colors hover:bg-primary/10"
+                >
+                  <span>Planning your visit? Read our {guide.label}</span>
+                  <ArrowRight className="size-4 shrink-0" />
+                </Link>
+              )}
 
               {destination.highlights && destination.highlights.length > 0 && (
                 <AnimatedHeading variant="fadeUp" delay={0.3}>

@@ -1009,6 +1009,78 @@ export const tours: Tour[] = [
       "Wireless Internet",
     ],
   },
+  {
+    slug: "sri-lanka-maldives",
+    title: "Sri Lanka & Maldives Holiday",
+    seoTitle: "Sri Lanka and Maldives Tour Package: 2-Week Holiday",
+    location: "Sri Lanka & Maldives",
+    duration: "14 days",
+    groupSize: 20,
+    featured: false,
+    image: images.beach,
+    gallery: [images.sigiriya2, images.ella, images.mirissaDrone],
+    summary:
+      "Tarragon Leisure plans and runs the Sri Lanka part of this two-week holiday, from the Cultural Triangle to the south coast. A partner arranges your Maldives flights and resort, and the price is on request.",
+    highlights: [
+      "Sigiriya and the Cultural Triangle",
+      "Kandy and the tea country by road",
+      "Beach time on Sri Lanka's south coast",
+      "5 nights in the Maldives to finish",
+    ],
+    itinerary: [
+      {
+        day: "Days 1 to 3",
+        title: "Cultural Triangle",
+        details:
+          "Airport pick-up and drive to the Cultural Triangle for three nights. Time to see Sigiriya and the Dambulla cave temples.",
+      },
+      {
+        day: "Day 4",
+        title: "Kandy",
+        details: "Drive to Kandy for one night, with time to see the Temple of the Sacred Tooth Relic.",
+      },
+      {
+        day: "Days 5 to 6",
+        title: "Tea Country",
+        details: "Travel by road into the hills for two nights among the tea estates.",
+      },
+      {
+        day: "Days 7 to 8",
+        title: "South Coast",
+        details: "Drive down to the south coast for two nights, with time for the beach and Galle Fort.",
+      },
+      {
+        day: "Days 9 to 13",
+        title: "Maldives",
+        details:
+          "Transfer to Colombo airport and fly to Malé for five nights. Your flights and resort are arranged through our partner.",
+      },
+      {
+        day: "Day 14",
+        title: "Departure",
+        details: "Leave the Maldives for your journey home.",
+      },
+    ],
+    advanceFacilities: [
+      { label: "Transportation", description: "Private vehicle and driver in Sri Lanka." },
+      { label: "Maldives Partner", description: "Maldives flights and resort arranged through our partner." },
+      { label: "24/7 Support", description: "On-call assistance during your time in Sri Lanka." },
+    ],
+    includedExcluded: {
+      included: [
+        "Hotel accommodation with breakfast in Sri Lanka.",
+        "Private vehicle and driver in Sri Lanka.",
+        "Airport pick-up in Sri Lanka.",
+      ],
+      excluded: [
+        "International flights from the UK.",
+        "Maldives flights and resort (arranged through our partner, price on request).",
+        "Travel insurance.",
+        "Entrance fees and activity tickets.",
+        "Food and drinks other than breakfast in Sri Lanka.",
+      ],
+    },
+  },
 ];
 
 export const services: Service[] = [

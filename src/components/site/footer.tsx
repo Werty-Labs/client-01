@@ -107,9 +107,7 @@ export function Footer() {
             </div>
             <div className="flex items-center gap-1 opacity-70">
               <span>Crafted by</span>
-              <a href="#" target="_blank" rel="noopener noreferrer" className="font-medium opacity-100 hover:opacity-80 transition-opacity">
-                Werty
-              </a>
+              <span className="font-medium">Werty</span>
             </div>
           </div>
         </div>

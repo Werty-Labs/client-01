@@ -60,7 +60,7 @@ export function AnimatedDestinations({
                 fontSize: "clamp(3rem, 6.5vw, 6.5rem)",
               }}
             >
-              Travel Without Limits
+              Sri Lanka Destinations
             </motion.h1>
 
             <motion.p

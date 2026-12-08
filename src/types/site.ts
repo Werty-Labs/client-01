@@ -28,6 +28,8 @@ export type TourItineraryDay = {
 export type Tour = {
   slug: string;
   title: string;
+  /** Overrides the default "{title} — {location} Sri Lanka Tour" page title. */
+  seoTitle?: string;
   location: string;
   duration: string;
   groupSize: number;
