@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 import { transferFaqs } from "@/lib/transfer-faqs";
 import {
+  ArrowRight,
   Car,
   Check,
   ChevronDown,
@@ -662,8 +663,68 @@ export function AnimatedTransfers() {
         </div>
       </section>
 
+      <section
+        aria-labelledby="airport-welcome-title"
+        className="border-y border-[#0B3B24]/8 bg-[#FCFAF5]"
+      >
+        <div className="mx-auto grid max-w-7xl gap-5 px-4 py-14 sm:gap-8 sm:px-6 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-x-14 lg:gap-y-6">
+          <div className="lg:col-start-2 lg:row-start-1 lg:self-end">
+            <h2
+              id="airport-welcome-title"
+              className="max-w-[20ch] scroll-mt-24 text-balance font-display1 text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.025em]"
+            >
+              A Tarragon airport welcome
+            </h2>
+            <p className="mt-4 max-w-[47ch] text-base leading-relaxed text-[#46584C]">
+              Look for your name on the Tarragon sign in the arrivals hall at Bandaranaike
+              International Airport. Your airport pickup includes flight tracking and a personal
+              meet-and-greet.
+            </p>
+            <a
+              href="#rates"
+              onClick={() => {
+                setSelectedCategory("AIRPORT");
+                setSearchQuery("");
+              }}
+              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold underline decoration-[#0B3B24]/35 underline-offset-4 transition-colors hover:text-[#287A71] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#287A71]"
+            >
+              See airport pickup fares
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </a>
+          </div>
+
+          <Image
+            src="/assets/transfers/airport-welcome-portrait.webp"
+            alt="A guest and a Tarragon Leisure team member in the airport arrivals hall"
+            width={900}
+            height={570}
+            sizes="(min-width: 1280px) 630px, (min-width: 1024px) 52vw, 100vw"
+            className="h-auto w-full rounded-xl lg:col-start-1 lg:row-span-2 lg:row-start-1"
+          />
+
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-start-2 lg:row-start-2 lg:self-start">
+            <Image
+              src="/assets/transfers/airport-welcome-sign.webp"
+              alt="The wooden Tarragon Leisure pickup sign at arrivals"
+              width={760}
+              height={464}
+              sizes="(min-width: 1280px) 270px, (min-width: 1024px) 23vw, 50vw"
+              className="aspect-[5/3] w-full rounded-lg object-cover"
+            />
+            <Image
+              src="/assets/transfers/airport-welcome-ride.webp"
+              alt="The same guest holding a coconut inside the transfer car"
+              width={760}
+              height={463}
+              sizes="(min-width: 1280px) 270px, (min-width: 1024px) 23vw, 50vw"
+              className="aspect-[5/3] w-full rounded-lg object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* ─── Rate Explorer Section ───────────────────────────────────────────── */}
-      <section id="rates" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
+      <section id="rates" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 sm:px-6 sm:py-28">
         <div className="mx-auto max-w-3xl text-center">
           <AnimatedHeading threshold={0.2} variant="fadeUp">
             <p className="text-xs uppercase tracking-[0.25em] text-[#287A71] font-bold">
@@ -702,6 +763,7 @@ export function AnimatedTransfers() {
                 return (
                   <button
                     key={tab.id}
+                    aria-pressed={isActive}
                     onClick={() => setSelectedCategory(tab.id)}
                     className={`rounded-full px-4 py-2 text-xs font-medium tracking-wide transition-all duration-300 ${isActive
                       ? "bg-[#0B3B24] text-white shadow-[0_4px_16px_rgba(11,59,36,0.2)]"
