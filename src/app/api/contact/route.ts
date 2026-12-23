@@ -11,10 +11,23 @@ function escapeHtml(str: string): string {
     .replace(/'/g, '&#039;');
 }
 
+// Bots submitted this form within 1-3 seconds of opening it.
+const MIN_FILL_MS = 4000;
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { firstName, lastName, email, destination, message } = body;
+    const { firstName, lastName, email, destination, message, website, elapsedMs } = body;
+
+    // Spam checks: a filled trap field, or a form sent faster than a person can type.
+    // Answer with a visible error so a real visitor is never dropped silently.
+    if (website || !(elapsedMs >= MIN_FILL_MS)) {
+      console.warn('Contact form rejected as spam', { trap: Boolean(website), elapsedMs });
+      return NextResponse.json(
+        { error: 'We could not send that. Please wait a few seconds and try again, or message us on WhatsApp.' },
+        { status: 400 }
+      );
+    }
 
     // Basic validation
     if (!firstName || !lastName || !email || !message) {

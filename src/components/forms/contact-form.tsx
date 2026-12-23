@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,11 +11,15 @@ import { Textarea } from "@/components/ui/textarea";
 export function ContactForm() {
   const [sending, setSending] = useState(false);
   const { track } = useAnalytics();
+  const shownAt = useRef(0);
+
+  useEffect(() => {
+    shownAt.current = performance.now();
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSending(true);
-    track("contact_form_submitted");
 
     const form = event.currentTarget;
     const formData = new FormData(form);
@@ -30,10 +34,13 @@ export function ContactForm() {
           email: formData.get('email'),
           destination: formData.get('destination'),
           message: formData.get('message'),
+          website: formData.get('website'),
+          elapsedMs: Math.round(performance.now() - shownAt.current),
         }),
       });
 
       if (response.ok) {
+        track("contact_form_submitted");
         toast.success("Thanks! We will be in touch shortly.");
         form.reset();
       } else {
@@ -49,6 +56,11 @@ export function ContactForm() {
 
   return (
     <form className="grid gap-6" onSubmit={handleSubmit}>
+      {/* Spam trap: hidden from people, filled in by form bots. */}
+      <div className="hidden" aria-hidden="true">
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
+
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="firstName" className="text-sm font-medium text-[#1c1c1c]">First Name</Label>
