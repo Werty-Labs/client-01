@@ -36,12 +36,12 @@ function WhatsAppIcon({ className = "size-5" }: { className?: string }) {
   );
 }
 
-// ─── Animated Route / Fixed-Fare Card ─────────────────────────────────────────
+// ─── Animated Route / Drive-Time Card ─────────────────────────────────────────
 const SAMPLE_ROUTES = [
-  { to: "Colombo", price: "LKR 22,000" },
-  { to: "Galle", price: "LKR 8,000" },
-  { to: "Ella", price: "LKR 24,000" },
-  { to: "Yala", price: "LKR 20,000" },
+  { to: "Colombo", time: "2h 30m" },
+  { to: "Galle", time: "45m" },
+  { to: "Ella", time: "3h 30m" },
+  { to: "Yala", time: "2h 45m" },
 ];
 
 const ROUTE_TRAVEL_SECONDS = 3.4;
@@ -99,17 +99,17 @@ function AnimatedRouteFareCard() {
       </div>
 
       <div className="mt-3 flex items-center justify-between">
-        <span className="font-mono text-[10px] uppercase tracking-wider text-[#667085]">Fixed Fare</span>
+        <span className="font-mono text-[10px] uppercase tracking-wider text-[#667085]">Drive time</span>
         <AnimatePresence mode="wait">
           <motion.span
-            key={route.price}
+            key={route.time}
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.25 }}
             className="font-display1 text-lg font-bold text-[#0B3B24]"
           >
-            {route.price}
+            About {route.time}
           </motion.span>
         </AnimatePresence>
       </div>
@@ -117,7 +117,7 @@ function AnimatedRouteFareCard() {
   );
 }
 
-// ─── Hero Visual: single photo + floating fare card ──────────────────────────
+// ─── Hero Visual: single photo + floating route card ──────────────────────────
 function TransferHeroVisual() {
   return (
     <div className="relative mx-auto w-full max-w-[420px] select-none lg:mx-0 lg:mr-6">
@@ -151,7 +151,7 @@ function TransferHeroVisual() {
         <div className="font-mono text-[9px] uppercase tracking-wider text-[#667085]">Guest Rating</div>
       </motion.div>
 
-      {/* Floating route / fixed-fare card */}
+      {/* Floating route / drive-time card */}
       <motion.div
         animate={{ y: [4, -4, 4] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
@@ -172,8 +172,6 @@ export type TransferRoute = {
   route: string;
   destination: string;
   pickup: string;
-  car: number;
-  van: number;
   isTour?: boolean;
   category: "AIRPORT" | "COASTAL" | "HILLS" | "TOURS";
   durationApprox?: string;
@@ -189,8 +187,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "From Mirissa to Colombo (Drop Off / Pickup)",
     pickup: "Mirissa",
     destination: "Colombo",
-    car: 22000,
-    van: 28000,
     category: "AIRPORT",
     durationApprox: "2h 30m",
     highlights: "Southern Expressway (E01) direct route. Door-to-door hotel drop-off.",
@@ -202,8 +198,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "From Mirissa to Yala (Drop Off / Pickup)",
     pickup: "Mirissa",
     destination: "Yala National Park",
-    car: 20000,
-    van: 24000,
     category: "TOURS",
     durationApprox: "2h 45m",
     highlights: "Direct transfer to Yala Safari camps, hotels, or gate.",
@@ -214,8 +208,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "Yala safari tour (both ways with 4 hour stay for safari)",
     pickup: "Mirissa",
     destination: "Yala Safari (Round Trip)",
-    car: 25000,
-    van: 35000,
     isTour: true,
     category: "TOURS",
     durationApprox: "Full Day",
@@ -227,8 +219,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "From Mirissa to Udawalawa (Drop Off / Pickup)",
     pickup: "Mirissa",
     destination: "Udawalawe National Park",
-    car: 18000,
-    van: 25000,
     category: "TOURS",
     durationApprox: "2h 15m",
     highlights: "Direct hotel or safari camp drop-off.",
@@ -239,8 +229,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "Udawalawa tour (both ways with 4 hour stay for safari)",
     pickup: "Mirissa",
     destination: "Udawalawe (Round Trip)",
-    car: 26000,
-    van: 35000,
     isTour: true,
     category: "TOURS",
     durationApprox: "Full Day",
@@ -252,8 +240,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "From Mirissa to Mattala (Drop Off)",
     pickup: "Mirissa",
     destination: "Mattala Airport (HRI)",
-    car: 20000,
-    van: 25000,
     category: "AIRPORT",
     durationApprox: "1h 45m",
     highlights: "Southern Expressway route directly to departures.",
@@ -265,8 +251,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "From Mattala to Mirissa (Pickup with paging and parking)",
     pickup: "Mattala Airport (HRI)",
     destination: "Mirissa",
-    car: 20000,
-    van: 25000,
     category: "AIRPORT",
     durationApprox: "1h 45m",
     highlights: "Includes nameboard paging in arrivals & parking fees.",
@@ -278,8 +262,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "From Mirissa to Negombo (Drop Off / Pickup)",
     pickup: "Mirissa",
     destination: "Negombo Beach / City",
-    car: 25000,
-    van: 30000,
     category: "AIRPORT",
     durationApprox: "2h 45m",
     highlights: "Direct via Southern Expressway & Katunayake Expressway.",
@@ -291,8 +273,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "From Mirissa to Airport Katunayake (Drop Off)",
     pickup: "Mirissa",
     destination: "Bandaranaike Airport (CMB)",
-    car: 23000,
-    van: 29000,
     category: "AIRPORT",
     durationApprox: "2h 30m",
     highlights: "Doorstep hotel pickup to international departures. All tolls included.",
@@ -304,8 +284,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "From Airport Katunayake to Mirissa (Pickup with paging)",
     pickup: "Bandaranaike Airport (CMB)",
     destination: "Mirissa",
-    car: 24000,
-    van: 30000,
     category: "AIRPORT",
     durationApprox: "2h 30m",
     highlights: "Flight tracking + personalized nameboard paging in arrivals.",
@@ -317,8 +295,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "From Mirissa to Dambulla (Drop Off / Pickup)",
     pickup: "Mirissa",
     destination: "Dambulla & Sigiriya",
-    car: 37000,
-    van: 42000,
     category: "HILLS",
     durationApprox: "4h 30m",
     highlights: "Scenic cross-island transfer into the Cultural Triangle.",
@@ -330,8 +306,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "From Mirissa to Nuwara Eliya (Drop Off / Pickup)",
     pickup: "Mirissa",
     destination: "Nuwara Eliya (Tea Country)",
-    car: 31000,
-    van: 36000,
     category: "HILLS",
     durationApprox: "5h 00m",
     highlights: "Breathtaking ascent through waterfalls and tea plantations.",
@@ -342,8 +316,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "From Mirissa to Kandy (Drop Off / Pickup)",
     pickup: "Mirissa",
     destination: "Kandy (Cultural Capital)",
-    car: 33000,
-    van: 38000,
     category: "HILLS",
     durationApprox: "4h 15m",
     highlights: "Comfortable air-conditioned ride to the Central Highlands.",
@@ -355,8 +327,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "From Mirissa to Galle (Drop Off / Pickup)",
     pickup: "Mirissa",
     destination: "Galle Fort / City",
-    car: 8000,
-    van: 13000,
     category: "COASTAL",
     durationApprox: "45m",
     highlights: "Scenic coastal highway route or expressway.",
@@ -367,8 +337,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "Galle round tour",
     pickup: "Mirissa",
     destination: "Galle Fort & Coast (Round Trip)",
-    car: 18000,
-    van: 23000,
     isTour: true,
     category: "TOURS",
     durationApprox: "Full Day",
@@ -380,8 +348,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "From Mirissa to Unawatuna (Drop Off / Pickup)",
     pickup: "Mirissa",
     destination: "Unawatuna Beach",
-    car: 8000,
-    van: 12000,
     category: "COASTAL",
     durationApprox: "40m",
     highlights: "Quick point-to-point coastal transfer.",
@@ -392,8 +358,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "From Mirissa to Weligama (Drop Off / Pickup)",
     pickup: "Mirissa",
     destination: "Weligama Bay",
-    car: 5000,
-    van: 8000,
     category: "COASTAL",
     durationApprox: "15m",
     highlights: "Door-to-door beach shuttle or surf transfer.",
@@ -404,8 +368,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "From Mirissa to Hiriketiya (Drop Off / Pickup)",
     pickup: "Mirissa",
     destination: "Hiriketiya & Dikwella",
-    car: 12000,
-    van: 16000,
     category: "COASTAL",
     durationApprox: "55m",
     highlights: "South coast transfer to horseshoe bay surfing hub.",
@@ -416,8 +378,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "From Mirissa to Hikkaduwa (Drop Off / Pickup)",
     pickup: "Mirissa",
     destination: "Hikkaduwa",
-    car: 12000,
-    van: 16000,
     category: "COASTAL",
     durationApprox: "1h 10m",
     highlights: "Scenic drive along the coral sanctuary coast.",
@@ -428,8 +388,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "From Mirissa to Arugam Bay (Drop Off / Pickup)",
     pickup: "Mirissa",
     destination: "Arugam Bay (East Coast)",
-    car: 35000,
-    van: 43000,
     category: "COASTAL",
     durationApprox: "4h 30m",
     highlights: "East coast surf transit with space for boards & luggage.",
@@ -440,8 +398,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "From Mirissa to Ella (Drop Off / Pickup)",
     pickup: "Mirissa",
     destination: "Ella Hill Station",
-    car: 24000,
-    van: 30000,
     category: "HILLS",
     durationApprox: "3h 30m",
     highlights: "Direct journey to Nine Arches Bridge & Ella peaks.",
@@ -452,8 +408,6 @@ const TRANSFERS: TransferRoute[] = [
     route: "Ella round tour",
     pickup: "Mirissa",
     destination: "Ella Highlands (Round Trip)",
-    car: 30000,
-    van: 40000,
     isTour: true,
     category: "TOURS",
     durationApprox: "Full Day",
@@ -469,8 +423,6 @@ const DAY_TOURS_SHOWCASE = [
     route: "Mirissa ⇄ Yala Safari",
     image: images.yalaLeopard,
     duration: "Full Day (4h Safari wait included)",
-    carPrice: 25000,
-    vanPrice: 35000,
     description:
       "Witness wild leopards, Asian elephants, and sloth bears in Sri Lanka's premier sanctuary. Includes round-trip chauffeur transfer with 4 hours wait time for your jeep safari.",
     features: ["Hotel pickup 4:30–5:00 AM", "4-hour safari wait time", "Direct park gate drop-off", "Bottled water & A/C"],
@@ -481,8 +433,6 @@ const DAY_TOURS_SHOWCASE = [
     route: "Mirissa ⇄ Udawalawe Sanctuary",
     image: images.elephantsWaterSunset,
     duration: "Full Day (4h Safari wait included)",
-    carPrice: 26000,
-    vanPrice: 35000,
     description:
       "Guaranteed elephant sightings in their natural open habitat against the Udawalawe reservoir. Comfortable both-way journey with 4 hours wait time included.",
     features: ["Scenic inland countryside route", "4-hour safari wait time", "Elephant Transit Home stopover", "All expressway & toll fees"],
@@ -493,8 +443,6 @@ const DAY_TOURS_SHOWCASE = [
     route: "Mirissa ⇄ Galle Fort",
     image: images.galleLighthouse,
     duration: "Full Day Tour",
-    carPrice: 18000,
-    vanPrice: 23000,
     description:
       "Immerse yourself in UNESCO-listed 17th-century colonial ramparts, maritime museums, artisanal boutiques, sea turtle hatcheries, and famous stilt fishermen.",
     features: ["Walking ramparts at sunset", "Flexible itinerary stops", "Coastal photography spots", "Doorstep villa pickup"],
@@ -505,8 +453,6 @@ const DAY_TOURS_SHOWCASE = [
     route: "Mirissa ⇄ Ella Hill Country",
     image: images.ella2,
     duration: "Full Day Tour",
-    carPrice: 30000,
-    vanPrice: 40000,
     description:
       "Ascend through misty tea plantations into the highlands. Visit Nine Arches Bridge, feel the spray of Ravana Falls, and enjoy cool mountain air.",
     features: ["Nine Arches Bridge train timing", "Ravana Falls viewpoint", "Little Adam's Peak hike", "Authentic tea estate visit"],
@@ -516,15 +462,12 @@ const DAY_TOURS_SHOWCASE = [
 const FAQS = transferFaqs;
 
 // ─── Helpers ───────────────────────────────────────────────────────────────────
-function fmt(n: number) {
-  return `LKR ${n.toLocaleString("en-LK")}`;
-}
-
-function buildWhatsAppUrl(route: string, vehicle: "Private Car" | "KDH Van", price: number) {
-  const text = `Hello Tarragon Leisure! I would like to book a private transfer:
+function buildWhatsAppUrl(route: string, vehicle: "Private Car" | "KDH Van") {
+  const text = `Hello Tarragon Leisure! Please send me a price for this transfer:
 Route: ${route}
-Vehicle: ${vehicle} (Fixed price: ${fmt(price)})
-Please let me know availability. Thank you!`;
+Vehicle: ${vehicle}
+Date:
+Passengers:`;
   return `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
@@ -573,7 +516,7 @@ export function AnimatedTransfers() {
                 <span className="opacity-40">/</span>
                 <span>Sri Lanka</span>
                 <span className="opacity-40">/</span>
-                <span className="text-[#287A71]">Fixed Fares</span>
+                <span className="text-[#287A71]">Private Transfers</span>
               </motion.div>
 
               {/* Main Title */}
@@ -596,7 +539,7 @@ export function AnimatedTransfers() {
               >
                 Travel across Sri Lanka in air-conditioned comfort — door-to-door hotel pickup from Mirissa,
                 Southern Expressway (E01) routes to Colombo &amp; the airport, and professional English-speaking
-                chauffeurs at fixed, all-inclusive fares.
+                chauffeurs.
               </motion.p>
 
               {/* Action Buttons */}
@@ -624,7 +567,7 @@ export function AnimatedTransfers() {
                   href="#rates"
                   className="inline-flex items-center gap-2 rounded-full border border-[#0B3B24]/15 px-6 py-3.5 text-sm font-medium text-[#0B3B24] transition-colors duration-300 hover:bg-[#0B3B24]/5"
                 >
-                  <span>Explore All Fares</span>
+                  <span>See all routes</span>
                   <ChevronDown className="size-4" />
                 </a>
               </motion.div>
@@ -688,7 +631,7 @@ export function AnimatedTransfers() {
               }}
               className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold underline decoration-[#0B3B24]/35 underline-offset-4 transition-colors hover:text-[#287A71] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#287A71]"
             >
-              See airport pickup fares
+              See airport pickup routes
               <ArrowRight aria-hidden="true" className="size-4" />
             </a>
           </div>
@@ -728,18 +671,18 @@ export function AnimatedTransfers() {
         <div className="mx-auto max-w-3xl text-center">
           <AnimatedHeading threshold={0.2} variant="fadeUp">
             <p className="text-xs uppercase tracking-[0.25em] text-[#287A71] font-bold">
-              Transparent Tariff
+              Mirissa and beyond
             </p>
           </AnimatedHeading>
           <AnimatedHeading threshold={0.2} variant="fadeUp" delay={0.1}>
             <h2 className="mt-3 font-display1 text-3xl sm:text-5xl font-semibold tracking-tight text-[#0B3B24]">
-              Transfer Routes &amp; Live Fares
+              Transfer routes
             </h2>
           </AnimatedHeading>
           <AnimatedHeading threshold={0.2} variant="fadeUp" delay={0.2}>
             <p className="mt-4 text-base text-[#667085] leading-relaxed">
-              All prices are fixed per vehicle — not per person. All airport and Colombo transfers use the
-              Southern Expressway (E01) with toll fees 100% pre-paid for seamless speed.
+              Prices are per vehicle, not per person, with expressway tolls and fuel included. Send us
+              your route and date for a fixed price.
             </p>
           </AnimatedHeading>
         </div>
@@ -914,9 +857,8 @@ export function AnimatedTransfers() {
                               <span>Private Car</span>
                             </div>
                             <p className="mt-1 font-display font-bold text-sm text-[#0B3B24]">
-                              {fmt(item.car)}
+                              1–3 Guests
                             </p>
-                            <span className="text-[10px] text-gray-400">1–3 Guests</span>
                           </div>
 
                           {/* Van Box */}
@@ -926,32 +868,31 @@ export function AnimatedTransfers() {
                               <span>KDH Van</span>
                             </div>
                             <p className="mt-1 font-display font-bold text-sm text-[#0B3B24]">
-                              {fmt(item.van)}
+                              4–8 Guests
                             </p>
-                            <span className="text-[10px] text-gray-400">4–8 Guests</span>
                           </div>
                         </div>
 
                         {/* WhatsApp Buttons */}
                         <div className="mt-4 grid grid-cols-2 gap-2">
                           <a
-                            href={buildWhatsAppUrl(item.route, "Private Car", item.car)}
+                            href={buildWhatsAppUrl(item.route, "Private Car")}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="group/btn inline-flex items-center justify-between rounded-full bg-primary hover:bg-primary/90 pl-3.5 pr-1.5 py-1.5 text-[11px] font-semibold text-primary-foreground shadow-sm transition-all duration-300 active:scale-[0.98]"
                           >
-                            <span>Book Car</span>
+                            <span>Get car price</span>
                             <div className="flex size-6 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover/btn:scale-110 group-hover/btn:translate-x-0.5">
                               <WhatsAppIcon className="size-3.5" />
                             </div>
                           </a>
                           <a
-                            href={buildWhatsAppUrl(item.route, "KDH Van", item.van)}
+                            href={buildWhatsAppUrl(item.route, "KDH Van")}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="group/btn inline-flex items-center justify-between rounded-full bg-primary hover:bg-primary/90 pl-3.5 pr-1.5 py-1.5 text-[11px] font-semibold text-primary-foreground shadow-sm transition-all duration-300 active:scale-[0.98]"
                           >
-                            <span>Book Van</span>
+                            <span>Get van price</span>
                             <div className="flex size-6 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover/btn:scale-110 group-hover/btn:translate-x-0.5">
                               <WhatsAppIcon className="size-3.5" />
                             </div>
@@ -976,9 +917,8 @@ export function AnimatedTransfers() {
                     <th className="py-4 px-6 font-semibold tracking-wider text-xs">#</th>
                     <th className="py-4 px-6 font-semibold">Route / Destination</th>
                     <th className="py-4 px-6 font-semibold">Duration / Notes</th>
-                    <th className="py-4 px-6 text-right font-semibold">Private Car (1–3 Pax)</th>
-                    <th className="py-4 px-6 text-right font-semibold">KDH Van (4–8 Pax)</th>
-                    <th className="py-4 px-6 text-center font-semibold">Instant Action</th>
+                    <th className="py-4 px-6 text-center font-semibold">Private Car (1–3 Pax)</th>
+                    <th className="py-4 px-6 text-center font-semibold">KDH Van (4–8 Pax)</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#0B3B24]/5">
@@ -1008,20 +948,29 @@ export function AnimatedTransfers() {
                         {row.durationApprox && <span className="font-medium text-[#0B3B24]">{row.durationApprox} · </span>}
                         {row.highlights}
                       </td>
-                      <td className="py-4 px-6 text-right font-bold text-[#0B3B24] tabular-nums whitespace-nowrap">
-                        {fmt(row.car)}
-                      </td>
-                      <td className="py-4 px-6 text-right font-bold text-[#0B3B24] tabular-nums whitespace-nowrap">
-                        {fmt(row.van)}
+                      <td className="py-4 px-6 text-center whitespace-nowrap">
+                        <a
+                          href={buildWhatsAppUrl(row.route, "Private Car")}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Get a private car price for ${row.route} on WhatsApp`}
+                          className="group/btn inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground pl-3.5 pr-1.5 py-1.5 text-xs font-semibold shadow-sm transition-all duration-300 active:scale-[0.98]"
+                        >
+                          <span>Get price</span>
+                          <div className="flex size-5 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover/btn:scale-110">
+                            <WhatsAppIcon className="size-3" />
+                          </div>
+                        </a>
                       </td>
                       <td className="py-4 px-6 text-center whitespace-nowrap">
                         <a
-                          href={buildWhatsAppUrl(row.route, "Private Car", row.car)}
+                          href={buildWhatsAppUrl(row.route, "KDH Van")}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`Get a kdh van price for ${row.route} on WhatsApp`}
                           className="group/btn inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground pl-3.5 pr-1.5 py-1.5 text-xs font-semibold shadow-sm transition-all duration-300 active:scale-[0.98]"
                         >
-                          <span>Book</span>
+                          <span>Get price</span>
                           <div className="flex size-5 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover/btn:scale-110">
                             <WhatsAppIcon className="size-3" />
                           </div>
@@ -1109,24 +1058,17 @@ export function AnimatedTransfers() {
                       </ul>
                     </div>
 
-                    {/* Prices & Contact WhatsApp Button */}
+                    {/* WhatsApp Button */}
                     <div className="mt-6 pt-4 border-t border-[#0B3B24]/10">
-                      <div className="flex items-baseline justify-between mb-2.5">
-                        <span className="text-xs text-[#667085]">Private Car:</span>
-                        <span className="font-display font-bold text-sm text-[#0B3B24]">{fmt(tour.carPrice)}</span>
-                      </div>
-                      <div className="flex items-baseline justify-between mb-4">
-                        <span className="text-xs text-[#667085]">KDH Van:</span>
-                        <span className="font-display font-bold text-sm text-[#0B3B24]">{fmt(tour.vanPrice)}</span>
-                      </div>
+                      <p className="mb-3 text-xs text-[#667085]">Priced per vehicle: private car or KDH van.</p>
 
                       <a
-                        href={buildWhatsAppUrl(tour.title, "Private Car", tour.carPrice)}
+                        href={buildWhatsAppUrl(tour.title, "Private Car")}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group/btn flex w-full items-center justify-between rounded-full bg-[#25D366] hover:bg-[#20bd5a] pl-5 pr-2 py-2 text-xs font-semibold text-white shadow-sm transition-all duration-300 active:scale-[0.98]"
                       >
-                        <span>Book Safari Tour</span>
+                        <span>Get a price on WhatsApp</span>
                         <div className="flex size-7 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover/btn:scale-110 group-hover/btn:translate-x-0.5">
                           <WhatsAppIcon className="size-4" />
                         </div>

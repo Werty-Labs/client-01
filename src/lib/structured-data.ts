@@ -235,7 +235,7 @@ export function transfersServiceJsonLd() {
     "@type": "Service",
     name: "Private Chauffeur Transfers & Day Tours from Mirissa",
     description:
-      "Book private car and KDH van transfers from Mirissa to Colombo, Ella, Yala, Kandy, airport and more. Fixed prices, English-speaking chauffeur, door-to-door hotel pickup.",
+      "Book private car and KDH van transfers from Mirissa to Colombo, Ella, Yala, Kandy, airport and more. Fixed price quoted on WhatsApp, English-speaking chauffeur, door-to-door hotel pickup.",
     url: absoluteUrl("/transfers"),
     provider: {
       "@type": "LocalBusiness",
@@ -260,40 +260,34 @@ export function transfersServiceJsonLd() {
         {
           "@type": "Offer",
           itemOffered: { "@type": "Service", name: "Mirissa to Colombo private transfer" },
-          priceSpecification: { "@type": "PriceSpecification", priceCurrency: "LKR", minPrice: 22000, maxPrice: 28000 },
         },
         {
           "@type": "Offer",
           itemOffered: { "@type": "Service", name: "Mirissa to Ella private transfer" },
-          priceSpecification: { "@type": "PriceSpecification", priceCurrency: "LKR", minPrice: 24000, maxPrice: 30000 },
         },
         {
           "@type": "Offer",
           itemOffered: { "@type": "Service", name: "Mirissa to Airport Katunayake transfer" },
-          priceSpecification: { "@type": "PriceSpecification", priceCurrency: "LKR", minPrice: 23000, maxPrice: 29000 },
         },
         {
           "@type": "Offer",
           itemOffered: { "@type": "Service", name: "Yala safari tour from Mirissa" },
-          priceSpecification: { "@type": "PriceSpecification", priceCurrency: "LKR", minPrice: 25000, maxPrice: 35000 },
         },
         {
           "@type": "Offer",
           itemOffered: { "@type": "Service", name: "Mirissa to Kandy private transfer" },
-          priceSpecification: { "@type": "PriceSpecification", priceCurrency: "LKR", minPrice: 33000, maxPrice: 38000 },
         },
         {
           "@type": "Offer",
           itemOffered: { "@type": "Service", name: "Mirissa to Galle private transfer" },
-          priceSpecification: { "@type": "PriceSpecification", priceCurrency: "LKR", minPrice: 8000, maxPrice: 13000 },
         },
       ],
     },
   };
 }
 
-/** Bump when the transfer prices or the /transfers page content change. */
-export const transfersLastModified = "2026-10-21";
+/** Bump when the /transfers page content changes. */
+export const transfersLastModified = "2026-12-23";
 
 export function transfersWebPageJsonLd() {
   return {

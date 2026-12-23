@@ -59,7 +59,7 @@ export function TransferPricingPopup() {
       {visible && (
         <motion.div
           role="complementary"
-          aria-label="Transfer pricing offer"
+          aria-label="Private transfers"
           initial={{ opacity: 0, y: 60, scale: 0.92 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 30, scale: 0.94 }}
@@ -138,7 +138,7 @@ export function TransferPricingPopup() {
                 }}
               />
 
-              {/* Price, painted onto the wooden board — centered on the flat plank area */}
+              {/* Label, painted onto the wooden board — centered on the flat plank area */}
               <div
                 className="pointer-events-none absolute flex flex-col items-center justify-center text-center"
                 style={{ left: "50%", top: "58%", width: "46%", transform: "translate(-50%, -50%)" }}
@@ -147,11 +147,11 @@ export function TransferPricingPopup() {
                   className="font-sans whitespace-nowrap text-[0.9rem] font-bold leading-none text-[#F4EAD5] sm:text-[1.1rem]"
                   style={{ textShadow: "0 2px 5px rgba(0,0,0,0.85)" }}
                 >
-                  From LKR 5,000
+                  Airport pickups
                 </span>
               </div>
 
-              {/* "Special Offer" ribbon — the first thing the eye should land on */}
+              {/* Ribbon — the first thing the eye should land on */}
               <div
                 className="pointer-events-none absolute"
                 style={{ left: "50%", top: "42%", transform: "translate(-50%, -50%)" }}
@@ -170,7 +170,7 @@ export function TransferPricingPopup() {
                   transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
                 >
                   <span className="size-1.5 rounded-full bg-white" aria-hidden="true" />
-                  Special Offer
+                  Private transfers
                 </motion.span>
               </div>
             </motion.div>
@@ -219,7 +219,7 @@ export function TransferPricingPopup() {
                 background: "linear-gradient(180deg, #FFD98A 0%, #F5A623 55%, #DD8B0F 100%)",
               }}
             >
-              See Transfer Prices
+              See transfer routes
               <span className="flex size-4 items-center justify-center rounded-full bg-[#4A2A05]/15 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true">
                 <svg viewBox="0 0 10 10" className="size-2.5 fill-none stroke-current" strokeWidth="1.5" aria-hidden="true">
                   <path d="M2 5h6M5 2l3 3-3 3" strokeLinecap="round" strokeLinejoin="round" />

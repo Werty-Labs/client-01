@@ -8,7 +8,7 @@ import { services } from "@/lib/site-data";
  */
 
 /** Bump this only when the homepage content genuinely changes. */
-export const siteLastModified = "2026-12-08";
+export const siteLastModified = "2026-12-23";
 
 export const socialProfiles = [
   "https://www.facebook.com/tarragonleisure",
@@ -36,7 +36,7 @@ export const homeFaqs: HomeFaq[] = [
   {
     question: "How much is a private transfer from Mirissa to Colombo?",
     answer:
-      "A private air-conditioned car from Mirissa to Colombo costs LKR 22,000 and a KDH van costs LKR 28,000. Prices are fixed, with highway tolls and fuel included, and come with an English-speaking chauffeur and door-to-door hotel pickup.",
+      "It depends on the vehicle, a private car or a KDH van. Send us your date and pickup point on WhatsApp and we'll give you a fixed price, with highway tolls and fuel included. Every transfer comes with an English-speaking chauffeur and door-to-door hotel pickup.",
   },
   {
     question: "How do I start planning my trip with Tarragon Leisure?",
@@ -81,7 +81,7 @@ export const aiServices = [
   {
     name: "Private Chauffeur Transfers & Day Tours",
     description:
-      "Fixed-price private car and KDH van transfers from Mirissa to Colombo, Ella, Kandy, Galle, Katunayake airport and Yala, with an English-speaking chauffeur.",
+      "Private car and KDH van transfers from Mirissa to Colombo, Ella, Kandy, Galle, Katunayake airport and Yala, with an English-speaking chauffeur and a fixed price quoted before you book.",
     url: absoluteUrl("/transfers"),
   },
 ];

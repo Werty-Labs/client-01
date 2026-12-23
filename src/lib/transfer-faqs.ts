@@ -8,7 +8,7 @@ export type TransferFaq = { q: string; a: string };
 export const transferFaqs: TransferFaq[] = [
   {
     q: "How much is a private taxi from Mirissa to Colombo or Airport Katunayake?",
-    a: "A private car transfer from Mirissa to Colombo costs LKR 22,000 (KDH Van: LKR 28,000). For Bandaranaike International Airport (CMB), a private car is LKR 23,000 and a KDH Van is LKR 29,000. For airport pickups, the price is LKR 24,000 / LKR 30,000 which includes real-time flight tracking, personalized nameboard paging in the arrivals hall, and all airport parking fees.",
+    a: "It depends on the route and vehicle. Send us your date, pickup point and number of passengers on WhatsApp, and we'll give you a fixed price for the vehicle. Airport pickups include flight tracking, a name board in the arrivals hall and airport parking fees.",
   },
   {
     q: "Are Southern Expressway (E01) highway tolls and fuel surcharges included?",

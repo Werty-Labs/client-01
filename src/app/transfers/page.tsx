@@ -8,9 +8,9 @@ import {
 import { AnimatedTransfers } from "@/components/animations/AnimatedTransfers";
 
 export const metadata = buildMetadata({
-  title: "Mirissa Private Transfers & Day Tours — Fixed Prices",
+  title: "Mirissa Private Transfers & Day Tours",
   description:
-    "Book private car & KDH van transfers from Mirissa to Colombo, Ella, Yala, Kandy & more. Fixed prices, English-speaking chauffeur. Instant WhatsApp booking.",
+    "Book private car & KDH van transfers from Mirissa to Colombo, Ella, Yala, Kandy & more. English-speaking chauffeur. Get a fixed price on WhatsApp.",
   path: "/transfers",
   image: "/assets/transfers/hero-transfers.jpg",
   keywords: [
@@ -23,13 +23,13 @@ export const metadata = buildMetadata({
     "Mirissa to Yala private transfer",
     "Yala safari tour from Mirissa",
     "Mirissa to Kandy private car",
-    "Mirissa to Galle taxi price",
+    "Mirissa to Galle taxi",
     "Mirissa to Hiriketiya transfer",
     "Mirissa to Unawatuna private car",
     "Mirissa to Negombo transfer",
     "Ella day tour from Mirissa",
     "Galle Fort tour from Mirissa",
-    "fixed price transfer Sri Lanka",
+    "private transfer Sri Lanka",
     "air-conditioned private vehicle Sri Lanka",
     "door-to-door hotel pickup Sri Lanka",
   ],

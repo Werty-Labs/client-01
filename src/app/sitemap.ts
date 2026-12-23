@@ -11,7 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   // Bump this when a static page's content actually changes — not on every build.
-  const lastModified = new Date("2026-12-08");
+  const lastModified = new Date("2026-12-23");
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
