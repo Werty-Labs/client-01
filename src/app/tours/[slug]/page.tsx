@@ -17,7 +17,7 @@ import { JsonLd } from "@/components/site/json-ld";
 import { TourAmenities } from "@/components/site/tour-amenities";
 import { TourExplore } from "@/components/site/tour-explore";
 import { TourIncludedExcluded } from "@/components/site/tour-included-excluded";
-import { TourCTA } from "@/components/analytics/tour-cta";
+import { CustomiseTripButton, TourCTA } from "@/components/analytics/tour-cta";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getTourBySlug, getTourSlugs } from "@/lib/api";
@@ -143,9 +143,13 @@ export default async function TourDetailPage({ params }: TourPageProps) {
 
             {/* Suggested Itinerary */}
             <div>
-              <h2 className="mb-8 font-display1 text-2xl sm:text-3xl">
-                Suggested Itinerary
+              <h2 className="mb-3 font-display1 text-2xl sm:text-3xl">
+                Sample Itinerary
               </h2>
+              <p className="mb-8 max-w-2xl leading-relaxed text-foreground">
+                Nothing here is fixed. Change the dates, length, hotels, pace or
+                stops, or ask us to plan your trip from scratch.
+              </p>
               <div className="relative space-y-10 pl-8">
                 {/* Vertical timeline line */}
                 <div
@@ -172,6 +176,12 @@ export default async function TourDetailPage({ params }: TourPageProps) {
                   </div>
                 ))}
               </div>
+              <CustomiseTripButton
+                tourTitle={tour.title}
+                tourSlug={tour.slug}
+                location="tour_itinerary"
+                className="mt-8 h-11 px-6 lg:hidden"
+              />
             </div>
 
             {/* Explore Tours */}
