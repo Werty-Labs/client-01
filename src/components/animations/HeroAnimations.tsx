@@ -1,10 +1,8 @@
 "use client";
 
-import { Fragment, type ReactNode, useEffect, useState } from "react";
+import { type CSSProperties, Fragment, type ReactNode, useEffect, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 
-// ─── Premium easing ──────────────────────────────────────────────────────────
-const premiumEase = [0.43, 0.13, 0.23, 0.96] as [number, number, number, number];
 
 // ─── Hero parallax wrapper (background image) ───────────────────────────────
 // Background scrolls slower than the page, creating depth.
@@ -23,11 +21,12 @@ export function HeroParallax({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("resize", check);
   }, []);
 
-  const y = useTransform(scrollY, [0, 1000], [0, shouldReduce ? 0 : -200]);
-  const scale = useTransform(scrollY, [0, 800], [1, shouldReduce || isMobile ? 1 : 1.15]);
+  const still = shouldReduce || isMobile;
+  const y = useTransform(scrollY, [0, 1000], [0, still ? 0 : -200]);
+  const scale = useTransform(scrollY, [0, 800], [1, still ? 1 : 1.15]);
 
   return (
-    <motion.div style={{ y, scale, willChange: "transform" }} className="absolute inset-0 overflow-hidden">
+    <motion.div style={{ y, scale, willChange: still ? "auto" : "transform" }} className="absolute inset-0 overflow-hidden">
       {children}
     </motion.div>
   );
@@ -55,18 +54,21 @@ export function HeroContentParallax({
     return () => window.removeEventListener("resize", check);
   }, []);
 
-  const opacity = useTransform(scrollY, [0, 500], [1, shouldReduce ? 1 : 0]);
-  const y = useTransform(scrollY, [0, 600], [0, shouldReduce ? 0 : -150]);
-  const scale = useTransform(scrollY, [0, 600], [1, shouldReduce || isMobile ? 1 : 0.9]);
-  const filter = useTransform(
-    scrollY,
-    [0, 500],
-    ["blur(0px)", shouldReduce || isMobile ? "blur(0px)" : "blur(6px)"]
-  );
+  const still = shouldReduce || isMobile;
+  const opacity = useTransform(scrollY, [0, 500], [1, still ? 1 : 0]);
+  const y = useTransform(scrollY, [0, 600], [0, still ? 0 : -150]);
+  const scale = useTransform(scrollY, [0, 600], [1, still ? 1 : 0.9]);
+  const filter = useTransform(scrollY, [0, 500], ["blur(0px)", still ? "blur(0px)" : "blur(6px)"]);
 
   return (
     <motion.div
-      style={{ opacity, y, scale, filter, willChange: "transform, opacity, filter" }}
+      style={{
+        opacity,
+        y,
+        scale,
+        filter: isMobile ? "none" : filter,
+        willChange: still ? "auto" : "transform, opacity, filter",
+      }}
       className={className}
     >
       {children}
@@ -92,19 +94,12 @@ export function HeroHeadline({
         // "Discover Sri Lanka…" instead of "DiscoverSriLanka…" for crawlers.
         <Fragment key={`${word}-${i}`}>
           {i > 0 && " "}
-          <motion.span
-            className="inline-block"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              type: "spring",
-              stiffness: 120,
-              damping: 14,
-              delay: 0.6 + i * 0.05,
-            }}
+          <span
+            className="hero-word inline-block"
+            style={{ "--hero-delay": `${0.6 + i * 0.05}s` } as CSSProperties}
           >
             {word}
-          </motion.span>
+          </span>
         </Fragment>
       ))}
     </h1>
@@ -120,47 +115,17 @@ export function HeroSubtext({
   className?: string;
 }) {
   return (
-    <motion.p
-      className={className}
-      initial={{ opacity: 0, filter: "blur(10px)" }}
-      animate={{ opacity: 1, filter: "blur(0px)" }}
-      transition={{ duration: 0.8, delay: 1.0, ease: premiumEase }}
-    >
-      {children}
-    </motion.p>
+    <p className={`hero-subtext ${className ?? ""}`}>{children}</p>
   );
 }
 
 // ─── Hero buttons with scale-in stagger ─────────────────────────────────────
 export function HeroButtons({ children }: { children: ReactNode }) {
-  return (
-    <motion.div
-      className="mt-8 flex flex-wrap gap-3"
-      initial="hidden"
-      animate="visible"
-      variants={{
-        hidden: {},
-        visible: { transition: { staggerChildren: 0.15, delayChildren: 1.2 } },
-      }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className="hero-buttons mt-8 flex flex-wrap gap-3">{children}</div>;
 }
 
 export function HeroButton({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <motion.div
-      className={className}
-      variants={{
-        hidden: { opacity: 0, scale: 0.9 },
-        visible: { opacity: 1, scale: 1 },
-      }}
-      transition={{ type: "spring", stiffness: 200, damping: 20 }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 // ─── Scroll progress bar ────────────────────────────────────────────────────

@@ -10,6 +10,9 @@ if (typeof window !== "undefined") {
     capture_pageview: false,
     capture_pageleave: true,
     opt_out_capturing_by_default: false,
+    // Extra scripts the site does not use.
+    disable_surveys: true,
+    capture_dead_clicks: false,
     capture_performance: false, // Prevents web-vitals.js CDN load
     loaded: (ph) => {
       // Explicitly opt in to clear any stale opt-out flags

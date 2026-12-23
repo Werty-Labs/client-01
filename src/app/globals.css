@@ -150,3 +150,31 @@ html::-webkit-scrollbar {
     color: inherit;
   }
 }
+/* Hero entrance: tablets and desktop only. Phones show the text on first paint. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .hero-word {
+    animation: hero-word-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--hero-delay) both;
+  }
+  .hero-subtext {
+    animation: hero-subtext-in 0.8s cubic-bezier(0.43, 0.13, 0.23, 0.96) 1s both;
+  }
+  .hero-buttons > * {
+    animation: hero-button-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.2s both;
+  }
+  .hero-buttons > :nth-child(2) {
+    animation-delay: 1.35s;
+  }
+}
+
+@keyframes hero-word-in {
+  from { opacity: 0; transform: translateY(30px); }
+}
+
+@keyframes hero-subtext-in {
+  from { opacity: 0; filter: blur(10px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+@keyframes hero-button-in {
+  from { opacity: 0; transform: scale(0.9); }
+}

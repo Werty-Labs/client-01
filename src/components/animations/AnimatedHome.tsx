@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
+import { motion } from "motion/react";
 import { ArrowRight, ChevronLeft, ChevronRight, Clock, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -30,30 +30,8 @@ import { BlogCard } from "@/components/blog/BlogCard";
 import { useAnalytics } from "@/hooks/use-analytics";
 import { TransferPricingPopup } from "@/components/site/TransferPricingPopup";
 
-// ─── Mobile sticky-card blur helper ──────────────────────────────────────────
-type ScrollProgress = ReturnType<typeof useScroll>["scrollYProgress"];
-
-function MobileStickyCard({
-  category,
-  index,
-  total,
-  containerProgress,
-}: {
-  category: Category;
-  index: number;
-  total: number;
-  containerProgress: ScrollProgress;
-}) {
-  const isLast = index === total - 1;
-
-  // Each card dims once the next card starts overlapping it.
-  // Using opacity-only (no backdrop-blur) — backdrop-blur is extremely
-  // expensive on mobile GPUs and causes scroll jank every frame.
-  const seg = 1 / (total + 1);
-  const blurStart = (index + 1) * seg;
-  const blurEnd = (index + 1.5) * seg;
-  const overlayOpacity = useTransform(containerProgress, [blurStart, blurEnd], [0, 1]);
-
+// ─── Mobile sticky cards ────────────────────────────────────────────────────
+function MobileStickyCard({ category, index }: { category: Category; index: number }) {
   return (
     <motion.div
       className="sticky mt-5 rounded-[24px] overflow-hidden bg-white group cursor-pointer"
@@ -91,30 +69,16 @@ function MobileStickyCard({
           {category.blurb}
         </p>
       </div>
-
-      {/* Opacity-only overlay — replaces the expensive backdrop-blur */}
-      {!isLast && (
-        <motion.div
-          className="absolute inset-0 rounded-[24px] pointer-events-none z-10 bg-white/60"
-          style={{ opacity: overlayOpacity }}
-        />
-      )}
     </motion.div>
   );
 }
 
 function MobileExperienceStack({ categories }: { categories: Category[] }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
   return (
-    <div ref={containerRef} className="sm:hidden -mx-4 px-4">
+    <div className="sm:hidden -mx-4 px-4">
       {/* Intro card — pinned at the top */}
       <motion.div
-        className="sticky top-16 z-[10] rounded-[28px] bg-white/80 backdrop-blur-2xl backdrop-saturate-150 px-5 py-6 text-center"
+        className="sticky top-16 z-[10] rounded-[28px] bg-white/95 px-5 py-6 text-center"
         style={{ boxShadow: "0 8px 40px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04)" }}
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -132,13 +96,7 @@ function MobileExperienceStack({ categories }: { categories: Category[] }) {
 
       {/* Category cards */}
       {categories.map((category, i) => (
-        <MobileStickyCard
-          key={category.title}
-          category={category}
-          index={i}
-          total={categories.length}
-          containerProgress={scrollYProgress}
-        />
+        <MobileStickyCard key={category.title} category={category} index={i} />
       ))}
 
       {/* Spacer — gives enough scroll room for the last cards to fully stack */}
